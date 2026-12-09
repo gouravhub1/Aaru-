@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Aaru ❤️ — A New Beginning</title>
+<meta name="claude:search" content="Ek romantic maafi aur proposal page Hinglish mein. Heart animations, naye rishte ke vaade, Yes/No sawaal jisme No button bhaag jata hai, aur Yes par I Love You animation aur confetti. Love proposal ya apology card jaisa.">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose-glow: rgba(244, 63, 94, 0.45);
+      --gold-glow: rgba(251, 191, 36, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #3b0a24 0%, #1d0514 48%, #0d0209 100%);
+      color: #fff5f7;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Ambient floating hearts & petals */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.5));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(var(--drift, 30px)) scale(1.15) rotate(var(--rot, 25deg));
+        opacity: 0;
+      }
+    }
+
+    /* Glass card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 228, 235, 0.03));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 182, 193, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(244, 63, 94, 0.14);
+    }
+
+    /* Heartbeat animation */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.16); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      70% { transform: scale(1); }
+    }
+
+    .animate-heartbeat {
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+
+    /* Smooth screen fade-in */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .screen-enter {
+      animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Shimmering name text */
+    .shimmer-name {
+      background: linear-gradient(90deg, #fda4af, #fde68a, #fb7185, #fde68a, #fda4af);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 3.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 220% center;
+      }
+    }
+
+    /* Envelope flap */
+    .envelope-wrap {
+      perspective: 900px;
+    }
+
+    .btn-glow {
+      box-shadow: 0 0 24px rgba(244, 63, 94, 0.55), 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 34px rgba(244, 63, 94, 0.78), 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-glow:active {
+      transform: scale(0.97);
+    }
+
+    /* Promise card animation */
+    .promise-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(253, 164, 175, 0.2);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .promise-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 113, 133, 0.55);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Runaway No Button */
+    #no-btn {
+      transition: left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+      touch-action: none;
+    }
+
+    /* Burst emoji */
+    .burst-emoji {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 1.8rem;
+      animation: burstFly 1.1s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--bx), var(--by)) scale(1.4) rotate(var(--br));
+      }
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-[100dvh] px-4 py-6">
+
+  <!-- Ambient floating hearts background -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Sound Toggle Button -->
+  <button id="sound-toggle" type="button"
+    class="fixed top-4 right-4 z-50 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium bg-white/10 hover:bg-white/20 border border-rose-200/20 text-rose-100 backdrop-blur-md transition cursor-pointer"
+    aria-label="Toggle romantic sound">
+    <span id="sound-icon">🔇</span>
+    <span id="sound-label">Music Off</span>
+  </button>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-lg mx-auto">
+
+    <!-- SCREEN 1: INTRO LOVE ANIMATION -->
+    <section id="screen-intro" class="glass-card rounded-3xl p-7 sm:p-10 text-center screen-enter">
+      <div class="envelope-wrap flex justify-center mb-5">
+        <div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-rose-500/30 to-pink-600/20 border border-rose-300/30 flex items-center justify-center shadow-lg">
+          <svg class="w-14 h-14 text-rose-400 animate-heartbeat drop-shadow-[0_0_14px_rgba(244,63,94,0.8)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.25em] text-rose-300/80 mb-2">A Special Message</p>
+      <h1 class="font-script text-4xl sm:text-5xl shimmer-name mb-3">For You, Aaru ❤️</h1>
+      <p class="text-rose-100/85 text-sm sm:text-base leading-relaxed mb-7">
+        Dil se likhi kuch baatein hain jo shayad saamne bolne mein waqt lag jaata... ek baar dil se padhna zaroor.
+      </p>
+
+      <button id="open-btn" type="button"
+        class="btn-glow w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 text-white font-semibold text-base tracking-wide cursor-pointer">
+        Open My Heart ✨
+      </button>
+    </section>
+
+    <!-- SCREEN 2: SORRY & NEW LIFE -->
+    <section id="screen-sorry" class="hidden glass-card rounded-3xl p-6 sm:p-9 text-center screen-enter">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/25 text-rose-200 text-xs font-medium mb-4">
+        <span>💌</span> Dil Ki Baat — Step 1 of 3
+      </div>
+
+      <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-white mb-4">
+        Sorry For All, <span class="shimmer-name">Aaru</span> 🥺
+      </h2>
+
+      <div class="space-y-4 text-rose-100/90 text-sm sm:text-base leading-relaxed">
+        <p class="bg-white/5 rounded-2xl p-4 border border-rose-200/15">
+          "Past ki saari baatein chhodo... jo hua, jo galtiyan mujhse hui, un sab ke liye dil se <strong class="text-rose-300">Sorry</strong>. Chalo ek <strong class="text-amber-200">nayi life phir se start</strong> karte hain."
+        </p>
+        <p class="text-rose-100/80">
+          Maana maine past mein bahut galtiyan ki hain, par aaj mujhe khud par itna bharosa hai ki agar tum meri ban gayi, toh main tumhe bilkul waise hi rakhunga jaisa tumne hamesha sapno mein socha tha...
+        </p>
+      </div>
+
+      <div class="mt-7 flex items-center justify-between gap-3">
+        <button type="button" data-goto="intro"
+          class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-rose-200 text-sm font-medium transition cursor-pointer">
+          ← Back
+        </button>
+        <button type="button" data-goto="promises"
+          class="btn-glow px-7 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white text-sm sm:text-base font-semibold cursor-pointer">
+          Dekho Kaise Rakhunga →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: ROMANTIC PROMISES & EXAMPLES -->
+    <section id="screen-promises" class="hidden glass-card rounded-3xl p-6 sm:p-8 text-center screen-enter">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-300/25 text-amber-200 text-xs font-medium mb-3">
+        <span>🌹</span> Mere Vaade — Step 2 of 3
+      </div>
+
+      <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-white mb-2">
+        Tumhe Kaise Rakhunga ❤️
+      </h2>
+      <p class="text-xs sm:text-sm text-rose-200/80 mb-5">
+        Sirf lafz nahi, yeh meri har subah aur har raat ka vaada hai:
+      </p>
+
+      <div class="space-y-3 text-left max-h-[48vh] overflow-y-auto pr-1">
+        <div class="promise-card rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="text-2xl shrink-0">👑</span>
+          <div>
+            <h3 class="text-sm font-semibold text-rose-200">Bilkul Rani Ki Tarah</h3>
+            <p class="text-xs sm:text-sm text-rose-100/80 mt-0.5">Har subah tumhari muskaan se shuru hogi, aur tumhe apni palkon par bitha kar rakhunga.</p>
+          </div>
+        </div>
+
+        <div class="promise-card rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="text-2xl shrink-0">🌧️</span>
+          <div>
+            <h3 class="text-sm font-semibold text-rose-200">Har Toofan Mein Haath Thaam Ke</h3>
+            <p class="text-xs sm:text-sm text-rose-100/80 mt-0.5">Chahe kitni bhi mushkilein aayein, tumhara haath kabhi nahi chhodunga — hamesha tumhara sukoon banunga.</p>
+          </div>
+        </div>
+
+        <div class="promise-card rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="text-2xl shrink-0">🌙</span>
+          <div>
+            <h3 class="text-sm font-semibold text-rose-200">Late Night Baatein & Bina Wajah Pyaar</h3>
+            <p class="text-xs sm:text-sm text-rose-100/80 mt-0.5">Raat ki thandi hawa, lambi baatein, aur tumhare har nakhre ko bina shikayat sirf pyaar se sambhalunga.</p>
+          </div>
+        </div>
+
+        <div class="promise-card rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="text-2xl shrink-0">✨</span>
+          <div>
+            <h3 class="text-sm font-semibold text-rose-200">Aankhon Mein Kabhi Aansu Nahi</h3>
+            <p class="text-xs sm:text-sm text-rose-100/80 mt-0.5">Bina kisi occasion ke chhote surprises, aur itni care ki tumhe kabhi akela mehsoos na ho.</p>
+          </div>
+        </div>
+
+        <div class="promise-card rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="text-2xl shrink-0">💍</span>
+          <div>
+            <h3 class="text-sm font-semibold text-rose-200">Hamesha Sirf Hum Dono</h3>
+            <p class="text-xs sm:text-sm text-rose-100/80 mt-0.5">Koi timepass nahi, koi aadha-adhoora vaada nahi — ek aisa permanent rishta jo zindagi bhar saath chale.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between gap-3">
+        <button type="button" data-goto="sorry"
+          class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-rose-200 text-sm font-medium transition cursor-pointer">
+          ← Back
+        </button>
+        <button type="button" data-goto="proposal"
+          class="btn-glow px-7 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white text-sm sm:text-base font-semibold cursor-pointer">
+          Ek Sawaal Hai... ❤️
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: THE PROPOSAL (YES / RUNAWAY NO) -->
+    <section id="screen-proposal" class="hidden glass-card rounded-3xl p-7 sm:p-10 text-center screen-enter">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/25 text-rose-200 text-xs font-medium mb-4">
+        <span>💍</span> Final Step — Step 3 of 3
+      </div>
+
+      <div class="flex justify-center mb-4">
+        <span class="text-5xl animate-heartbeat">💝</span>
+      </div>
+
+      <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-white leading-snug mb-3">
+        <span class="shimmer-name">Aaru</span>, Kya Tum Mujhe Maaf Karogi?
+      </h2>
+
+      <p class="text-rose-100/90 text-sm sm:text-base leading-relaxed mb-4">
+        Sab kuch bhool kar, ek naya, pyaara aur <strong class="text-amber-200">permanent relation</strong> start karne ke liye kya tum khud ko mujhe saunp dogi?
+      </p>
+
+      <!-- Tease message when hovering/tapping No -->
+      <p id="tease-msg" class="min-h-[24px] text-xs sm:text-sm font-medium text-amber-300 mb-6 transition-all"></p>
+
+      <div id="proposal-actions" class="flex flex-wrap items-center justify-center gap-4">
+        <button id="yes-btn" type="button"
+          class="btn-glow px-9 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-white font-bold text-base sm:text-lg tracking-wide cursor-pointer">
+          Yes, Hamesha Ke Liye ❤️
+        </button>
+
+        <button id="no-btn" type="button"
+          class="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-rose-200/30 text-rose-200 font-semibold text-base cursor-pointer select-none">
+          No 🙈
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: YES CELEBRATION PAGE -->
+    <section id="screen-yes" class="hidden glass-card rounded-3xl p-6 sm:p-9 text-center screen-enter">
+      <div class="flex justify-center mb-3">
+        <div class="relative">
+          <span class="text-6xl inline-block animate-heartbeat">❤️</span>
+          <span class="absolute -top-2 -right-4 text-2xl">✨</span>
+          <span class="absolute -bottom-1 -left-4 text-2xl">🌹</span>
+        </div>
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.25em] text-amber-300/90 font-semibold mb-1">
+        Forever Begins Today
+      </p>
+
+      <h1 class="font-script text-5xl sm:text-6xl shimmer-name py-1 mb-2">
+        I Love You, Aaru!
+      </h1>
+
+      <p class="text-rose-100/90 text-sm sm:text-base mb-5">
+        Thank you meri life mein phir se aane ke liye. Ab yeh haath kabhi nahi chhootega! 💞
+      </p>
+
+      <!-- Romantic Shayari / Quotes Box -->
+      <div class="bg-gradient-to-br from-rose-500/15 to-amber-500/10 border border-rose-300/25 rounded-2xl p-4 sm:p-5 mb-5 text-left space-y-3">
+        <p class="font-serif-display italic text-rose-100 text-sm sm:text-base leading-relaxed">
+          "Tere bina adhoori si lagti hai har shaam,<br/>
+          Ab har saans, har dua mein sirf tera hi naam." 🌹
+        </p>
+        <div class="h-px bg-rose-200/15"></div>
+        <p class="font-serif-display italic text-amber-100/95 text-sm sm:text-base leading-relaxed">
+          "Haath pakad kar chalna hai zindagi bhar tumhare saath,<br/>
+          Chahe dhoop ho ya chhaon, bas chahiye tumhara haath." ✨
+        </p>
+      </div>
+
+      <!-- Interactive Love Actions -->
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <button id="hug-btn" type="button"
+          class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-rose-500/25 border border-rose-200/25 text-rose-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          Send a Hug 🤗 (<span id="hug-count">0</span>)
+        </button>
+        <button id="kiss-btn" type="button"
+          class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-pink-500/25 border border-rose-200/25 text-rose-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          Send a Kiss 😘 (<span id="kiss-count">0</span>)
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-black/25 border border-amber-300/25 p-3.5 text-xs sm:text-sm text-amber-200/95">
+        📜 <strong>Official Forever Note:</strong> Aaru ❤️ — Locked for Life. No Expiry Date.
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // --- Ambient Floating Hearts ---
+    const ambientLayer = document.getElementById('ambient-layer');
+    const heartSymbols = ['❤️', '💖', '🌹', '✨', '💕', '🌸'];
+
+    function spawnAmbientHeart() {
+      const el = document.createElement('span');
+      el.className = 'floating-heart';
+      el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      const size = 14 + Math.random() * 18;
+      const left = Math.random() * 100;
+      const duration = 7 + Math.random() * 7;
+      const drift = (Math.random() - 0.5) * 90 + 'px';
+      const rot = (Math.random() - 0.5) * 60 + 'deg';
+
+      el.style.left = left + 'vw';
+      el.style.fontSize = size + 'px';
+      el.style.animationDuration = duration + 's';
+      el.style.setProperty('--drift', drift);
+      el.style.setProperty('--rot', rot);
+
+      ambientLayer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    for (let i = 0; i < 12; i++) {
+      setTimeout(spawnAmbientHeart, i * 450);
+    }
+    setInterval(spawnAmbientHeart, 700);
+
+    // --- Gentle Web Audio Romantic Melody ---
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+    const soundToggle = document.getElementById('sound-toggle');
+    const soundIcon = document.getElementById('sound-icon');
+    const soundLabel = document.getElementById('sound-label');
+
+    // iPhone silent-switch: ask the browser to treat this as media playback
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+
+    const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+    let master = null, stepIdx = 0, nextTime = 0;
+    const STEP = 0.43; // seconds per eighth-note (slow & dreamy)
+
+    // 8-bar loop: C - G - Am - Em - F - C - F - G
+    const bars = [
+      { r: 48, q: 4, lead: [76, 79] }, { r: 43, q: 4, lead: [74, 71] },
+      { r: 45, q: 3, lead: [72, 76] }, { r: 40, q: 3, lead: [71, 74] },
+      { r: 41, q: 4, lead: [72, 69] }, { r: 48, q: 4, lead: [76, 72] },
+      { r: 41, q: 4, lead: [77, 72] }, { r: 43, q: 4, lead: [74, 71] }
+    ];
+    const arpPat = [0, 1, 2, 3, 2, 1, 2, 1];
+
+    function buildAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      audioCtx = new AC();
+      master = audioCtx.createGain();
+      master.gain.value = 0.9;
+      const comp = audioCtx.createDynamicsCompressor();
+      // soft echo = dreamy room feel
+      const dly = audioCtx.createDelay(1.0); dly.delayTime.value = STEP * 1.5;
+      const fb = audioCtx.createGain(); fb.gain.value = 0.35;
+      const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+      const wet = audioCtx.createGain(); wet.gain.value = 0.4;
+      master.connect(comp);
+      master.connect(dly); dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(wet); wet.connect(comp);
+      comp.connect(audioCtx.destination);
+      return true;
+    }
+
+    function tone(freq, t, dur, vol, type, attack) {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + (attack || 0.012));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.05);
+    }
+
+    function scheduleStep(i, t) {
+      const bar = bars[Math.floor(i / 8) % bars.length], k = i % 8;
+      const base = bar.r + 12;
+      const deg = [base, base + bar.q, base + 7, base + 12];
+      if (k === 0) {
+        tone(mf(bar.r), t, STEP * 7.5, 0.22, 'sine', 0.05);                 // deep bass
+        [0, bar.q, 7].forEach(n => tone(mf(bar.r + 24 + n - 12), t, STEP * 7.5, 0.045, 'sine', 0.4)); // warm pad
+      }
+      tone(mf(deg[arpPat[k]]), t, 1.3, 0.13, 'triangle', 0.01);              // piano-like pluck
+      tone(mf(deg[arpPat[k]]) * 2, t, 0.5, 0.025, 'sine', 0.01);             // sparkle overtone
+      if (k === 0 || k === 4) {                                               // singing lead
+        const n = bar.lead[k === 0 ? 0 : 1];
+        tone(mf(n), t, STEP * 3.8, 0.1, 'sine', 0.06);
+        tone(mf(n) * 1.004, t, STEP * 3.8, 0.05, 'triangle', 0.06);
+      }
+    }
+
+    function scheduler() {
+      if (!musicPlaying) return;
+      while (nextTime < audioCtx.currentTime + 0.35) {
+        scheduleStep(stepIdx++, nextTime);
+        nextTime += STEP;
+      }
+    }
+
+    function sfx(kind) {
+      if (!audioCtx || !musicPlaying) return;
+      const t = audioCtx.currentTime + 0.02;
+      if (kind === 'yes') {
+        [72, 76, 79, 84, 88, 91, 96].forEach((n, i) => tone(mf(n), t + i * 0.09, 1.6, 0.16, 'triangle', 0.005));
+        [60, 64, 67, 72].forEach(n => tone(mf(n), t + 0.65, 3, 0.12, 'sine', 0.05));
+      } else if (kind === 'no') {
+        const now = performance.now();
+        if (sfx.last && now - sfx.last < 300) return;
+        sfx.last = now;
+        tone(mf(79), t, 0.25, 0.12, 'sine', 0.005);
+        tone(mf(72), t + 0.1, 0.35, 0.12, 'sine', 0.005);
+      } else {
+        tone(mf(84), t, 0.5, 0.14, 'triangle', 0.005);
+        tone(mf(91), t + 0.08, 0.7, 0.1, 'sine', 0.005);
+      }
+    }
+
+    function startMusic() {
+      if (!audioCtx && !buildAudio()) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      master.gain.cancelScheduledValues(audioCtx.currentTime);
+      master.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.9, audioCtx.currentTime + 1.5);
+      musicPlaying = true;
+      soundIcon.textContent = '🎵';
+      soundLabel.textContent = 'Music On';
+      nextTime = audioCtx.currentTime + 0.1;
+      if (musicTimer) clearInterval(musicTimer);
+      scheduler();
+      musicTimer = setInterval(scheduler, 100);
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      soundIcon.textContent = '🔇';
+      soundLabel.textContent = 'Music Off';
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      if (master) master.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+    }
+
+    soundToggle.addEventListener('click', () => {
+      if (musicPlaying) stopMusic();
+      else startMusic();
+    });
+
+    // --- Screen Navigation ---
+    const screens = {
+      intro: document.getElementById('screen-intro'),
+      sorry: document.getElementById('screen-sorry'),
+      promises: document.getElementById('screen-promises'),
+      proposal: document.getElementById('screen-proposal'),
+      yes: document.getElementById('screen-yes')
+    };
+
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+    const teaseMsg = document.getElementById('tease-msg');
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => {
+        s.classList.add('hidden');
+        s.classList.remove('screen-enter');
+      });
+      const target = screens[name];
+      target.classList.remove('hidden');
+      void target.offsetWidth;
+      target.classList.add('screen-enter');
+
+      // Reset No button position when returning to or entering proposal
+      if (name !== 'proposal') {
+        noBtn.style.position = '';
+        noBtn.style.left = '';
+        noBtn.style.top = '';
+        noBtn.style.zIndex = '';
+      }
+    }
+
+    document.getElementById('open-btn').addEventListener('click', () => {
+      if (!musicPlaying) startMusic();
+      showScreen('sorry');
+    });
+
+    document.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        showScreen(btn.getAttribute('data-goto'));
+      });
+    });
+
+    // --- Runaway No Button Logic ---
+    const teaseLines = [
+      'Arey! No ka option hi nahi hai jaan 😜',
+      'Pakad ke dikhao! 😉',
+      'Sirf Yes hi chalega, Aaru ❤️',
+      'Dil toh Yes hi bol raha hai na? 🥺',
+      'Itni jaldi haar nahi maanunga 💕',
+      'No button bhaag gaya, ab Yes dabao! ✨'
+    ];
+    let dodgeCount = 0;
+
+    function moveNoButton(e) {
+      sfx('no');
+      if (e) e.preventDefault();
+      dodgeCount++;
+      teaseMsg.textContent = teaseLines[(dodgeCount - 1) % teaseLines.length];
+
+      // Grow Yes button slightly up to a cap
+      const yesScale = Math.min(1 + dodgeCount * 0.05, 1.32);
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      // Ensure fixed positioning so it can jump anywhere inside viewport
+      const btnRect = noBtn.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+      const pad = 20;
+      const maxX = Math.max(pad, window.innerWidth - btnRect.width - pad);
+      const maxY = Math.max(pad, window.innerHeight - btnRect.height - pad);
+
+      let newX = pad;
+      let newY = pad;
+      for (let attempt = 0; attempt < 25; attempt++) {
+        newX = pad + Math.random() * (maxX - pad);
+        newY = pad + Math.random() * (maxY - pad);
+
+        // Avoid overlapping Yes button
+        const overlapsYes =
+          newX < yesRect.right + 16 &&
+          newX + btnRect.width > yesRect.left - 16 &&
+          newY < yesRect.bottom + 16 &&
+          newY + btnRect.height > yesRect.top - 16;
+
+        if (!overlapsYes) break;
+      }
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${Math.round(newX)}px`;
+      noBtn.style.top = `${Math.round(newY)}px`;
+      noBtn.style.zIndex = '40';
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('pointerdown', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+    noBtn.addEventListener('click', moveNoButton);
+
+    // --- Yes Celebration ---
+    function launchCelebration() {
+      if (typeof confetti === 'function') {
+        const colors = ['#f43f5e', '#fb7185', '#fde68a', '#ffffff', '#ec4899'];
+        confetti({
+          particleCount: 90,
+          spread: 75,
+          origin: { y: 0.6 },
+          colors
+        });
+        setTimeout(() => {
+          confetti({
+            particleCount: 60,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 },
+            colors
+          });
+          confetti({
+            particleCount: 60,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 },
+            colors
+          });
+        }, 300);
+      }
+    }
+
+    yesBtn.addEventListener('click', () => {
+      showScreen('yes');
+      sfx('yes');
+      launchCelebration();
+    });
+
+    // --- Hug & Kiss Interactive Buttons ---
+    let hugs = 0;
+    let kisses = 0;
+    const hugCountEl = document.getElementById('hug-count');
+    const kissCountEl = document.getElementById('kiss-count');
+
+    function spawnEmojiBurst(btn, emoji) {
+      sfx('pop');
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      for (let i = 0; i < 8; i++) {
+        const span = document.createElement('span');
+        span.className = 'burst-emoji';
+        span.textContent = emoji;
+        span.style.left = `${cx}px`;
+        span.style.top = `${cy}px`;
+        span.style.setProperty('--bx', `${(Math.random() - 0.5) * 160}px`);
+        span.style.setProperty('--by', `${-50 - Math.random() * 110}px`);
+        span.style.setProperty('--br', `${(Math.random() - 0.5) * 70}deg`);
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 1150);
+      }
+    }
+
+    document.getElementById('hug-btn').addEventListener('click', (e) => {
+      hugs++;
+      hugCountEl.textContent = hugs;
+      spawnEmojiBurst(e.currentTarget, '🤗');
+    });
+
+    document.getElementById('kiss-btn').addEventListener('click', (e) => {
+      kisses++;
+      kissCountEl.textContent = kisses;
+      spawnEmojiBurst(e.currentTarget, '😘');
+    });
+  </script>
+</body>
+</html>
